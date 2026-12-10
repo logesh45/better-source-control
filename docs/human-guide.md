@@ -18,6 +18,12 @@ If the installer says `$HOME/.local/bin` is not visible to this shell, add it yo
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
+On Windows, use the PowerShell installer:
+
+```powershell
+irm https://raw.githubusercontent.com/logesh45/better-source-control/main/install.ps1 | iex
+```
+
 Homebrew users can install with:
 
 ```bash
@@ -32,7 +38,7 @@ better --version
 better-remote --help
 ```
 
-Current stable release: **v0.5.0**.
+Current stable release: **v0.6.0**.
 
 ## Update
 
@@ -216,6 +222,7 @@ Manual downloads should be checked with both checksums and provenance metadata:
 shasum -a 256 -c SHA256SUMS
 cat better-<version>-<target>.provenance.json
 cat SHA256SUMS.provenance.json
+cat manifest.provenance.json
 ```
 
 Use the artifact name for your platform and release version. The provenance JSON records the artifact SHA-256, source commit, workflow, run id, version, and target.

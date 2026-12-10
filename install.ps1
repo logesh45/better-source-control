@@ -116,6 +116,16 @@ try {
     $alreadyOnPath = $pathEntries -contains $BetterInstallDir
     $env:PATH = "$BetterInstallDir;$env:PATH"
     & $betterDest --version
+    if ($LASTEXITCODE -ne 0) {
+        Die "better --version failed"
+    }
+    $remoteHelp = & $remoteDest --help | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Die "better-remote --help failed"
+    }
+    if ($remoteHelp -notmatch 'Usage:') {
+        Die "better-remote --help did not contain Usage:"
+    }
 
     Write-Host "Installed better to $betterDest"
     Write-Host "Installed better-remote to $remoteDest"

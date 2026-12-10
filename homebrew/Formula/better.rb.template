@@ -28,6 +28,7 @@ class Better < Formula
   end
 
   test do
-    system "#{bin}/better", "--version"
+    assert_match version.to_s, shell_output("#{bin}/better --version")
+    assert_match "Usage:", shell_output("#{bin}/better-remote --help")
   end
 end

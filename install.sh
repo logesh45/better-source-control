@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BETTER_VERSION="${BETTER_VERSION:-0.5.0}"
+BETTER_VERSION="${BETTER_VERSION:-0.6.0}"
 BETTER_INSTALL_DIR="${BETTER_INSTALL_DIR:-$HOME/.local/bin}"
 BETTER_GITHUB_RELEASES_URL="${BETTER_GITHUB_RELEASES_URL:-https://github.com/logesh45/better-source-control/releases}"
 
@@ -145,6 +145,7 @@ cp "$better_remote_src" "$BETTER_INSTALL_DIR/better-remote"
 chmod +x "$BETTER_INSTALL_DIR/better-remote"
 
 PATH="$BETTER_INSTALL_DIR:$PATH" better --version
+PATH="$BETTER_INSTALL_DIR:$PATH" better-remote --help | grep "Usage:"
 
 printf 'Installed better to %s\n' "$BETTER_INSTALL_DIR/better"
 printf 'Installed better-remote to %s\n' "$BETTER_INSTALL_DIR/better-remote"

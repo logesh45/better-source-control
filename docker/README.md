@@ -45,8 +45,8 @@ docker compose up -d --build
 curl http://127.0.0.1:8787/health
 ```
 
-The service listens on `http://127.0.0.1:8787` by default (host port mapped to
-the container's non-loopback bind).
+Compose publishes host port `8787` on all interfaces by default, mapped to
+container port `8787`. Set `BETTER_REMOTE_PORT` to change the host port.
 
 For repository-specific server credentials, create an owner-only file named
 `<repo-id>.token`, mount its directory read-only into the container, and set
@@ -117,7 +117,9 @@ docker compose -f docker-compose.yml -f docker-compose.s3.yml up -d --build
 
 `BETTER_REMOTE_S3_PATH_STYLE` should stay `true` for SeaweedFS and most
 S3-compatible endpoints, and `false` for real AWS S3 virtual-hosted-style
-access. If `BETTER_REMOTE_S3_BUCKET` is set, `AWS_ACCESS_KEY_ID` /
+access. The Compose S3 overlay requires the explicit `BETTER_REMOTE_S3_ACCESS_KEY`
+and `BETTER_REMOTE_S3_SECRET_KEY` exports shown above. When running the binary
+directly, if `BETTER_REMOTE_S3_BUCKET` is set, `AWS_ACCESS_KEY_ID` /
 `AWS_SECRET_ACCESS_KEY` are accepted when the `BETTER_REMOTE_S3_*` key
 variables are unset. Partial S3 config (endpoint without bucket or keys) is an
 error.
@@ -134,7 +136,7 @@ BETTER_TARGET=aarch64-unknown-linux-gnu docker compose up -d --build
 ## Configuration
 
 ```bash
-BETTER_VERSION=0.5.0
+BETTER_VERSION=0.6.0
 BETTER_TARGET=
 BETTER_REMOTE_PORT=8787
 BETTER_REMOTE_AUTH_TOKEN=   # required for the container's 0.0.0.0 bind

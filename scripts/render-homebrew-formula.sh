@@ -14,6 +14,8 @@ manifest=""
 template=""
 out=""
 base_url=""
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+helper="$script_dir/release-targets.py"
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -55,16 +57,7 @@ if [ ! -f "$manifest" ] || [ ! -f "$template" ]; then
   exit 1
 fi
 
-manifest_one_line="$(tr '\n' ' ' <"$manifest")"
-
-manifest_value() {
-  key="$1"
-  block="$2"
-  printf '%s\n' "$block" |
-    sed -n "s/.*\"$key\"[[:space:]]*:[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p"
-}
-
-manifest_version="$(manifest_value version "$manifest_one_line")"
+manifest_version="$(python3 "$helper" manifest-version "$manifest")"
 if [ -z "$manifest_version" ]; then
   echo "manifest is missing version" >&2
   exit 1
@@ -75,13 +68,7 @@ if [ -z "$base_url" ]; then
 fi
 
 sha_for_target() {
-  target="$1"
-  block="$(
-    printf '%s\n' "$manifest_one_line" |
-      grep -o "{[^{}]*\"target\"[[:space:]]*:[[:space:]]*\"$target\"[^{}]*}" |
-      head -n 1
-  )"
-  manifest_value sha256 "$block"
+  python3 "$helper" manifest-sha256 "$manifest" "$1"
 }
 
 tmp="$(mktemp)"

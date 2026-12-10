@@ -26,4 +26,6 @@ Use the better-source-control skill. Use Better sessions, checkpoints, context, 
 
 The skill covers inspect/status/context, session claims, workspaces and checkpoints, compose, release frontiers, remotes, the optional Git bridge, and `better update`.
 
+The public skill install page is `/skill/`. This markdown file is only a pointer; it does not duplicate the command loop.
+
 If a repository includes `AGENTS.md`, follow it for repo-specific verification or Git parity. Generic Better usage stays in the skill.

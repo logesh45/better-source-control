@@ -1,6 +1,6 @@
-FROM ubuntu:26.04 AS fetch
+FROM ubuntu:26.04@sha256:f144425ff09be612d6d9ad965196e9cdc23dae1f42110a8a11a3e9a8198759f7 AS fetch
 
-ARG BETTER_VERSION=0.5.0
+ARG BETTER_VERSION=0.6.0
 ARG BETTER_TARGET
 ARG BETTER_RELEASE_BASE_URL=https://github.com/logesh45/better-source-control/releases/download
 ARG TARGETARCH
@@ -33,7 +33,7 @@ RUN target="${BETTER_TARGET:-}" \
   && install -m 0755 "$better_remote_src" /out/usr/local/bin/better-remote \
   && rm -rf "/tmp/${artifact}" /tmp/SHA256SUMS /tmp/better.sha256 /tmp/better-*
 
-FROM gcr.io/distroless/cc-debian12:nonroot
+FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f
 
 COPY --from=fetch --chown=65532:65532 /out/ /
 USER 65532:65532
