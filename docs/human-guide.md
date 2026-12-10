@@ -38,7 +38,7 @@ better --version
 better-remote --help
 ```
 
-Current stable release: **v0.6.0**.
+Current stable release: **v0.6.1**.
 
 ## Update
 

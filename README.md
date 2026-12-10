@@ -40,7 +40,7 @@ brew tap logesh45/better-source-control https://github.com/logesh45/better-sourc
 brew install logesh45/better-source-control/better
 ```
 
-Current stable release: **v0.6.0**. Then:
+Current stable release: **v0.6.1**. Then:
 
 ```bash
 better init
@@ -52,7 +52,7 @@ Checksums, provenance, updates, Docker Compose, and SeaweedFS/S3 self-hosting li
 
 ## Status
 
-Better v0.6.0 is the current stable release. Self-hosted `better-remote` can use filesystem storage or an S3-compatible object store, with Compose examples for local SeaweedFS and external S3. The hosted remote service is still forthcoming.
+Better v0.6.1 is the current stable release. Self-hosted `better-remote` can use filesystem storage or an S3-compatible object store, with Compose examples for local SeaweedFS and external S3. The hosted remote service is still forthcoming.
 
 ## Report Issues
 

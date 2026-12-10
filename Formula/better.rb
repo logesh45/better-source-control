@@ -4,21 +4,21 @@ class Better < Formula
 
   if OS.mac? && Hardware::CPU.arm?
     target = "aarch64-apple-darwin"
-    sha = "87c99a65ce484fe19939291d36f289c608cd7c91e989373204fc0cba9d9233e4"
+    sha = "71325465abb8eb41b1dda7a7541997d1da6f56d541209fa2cfbc129b98687fbd"
   elsif OS.mac?
     target = "x86_64-apple-darwin"
-    sha = "5464f923cf65c56805df9b5423141cb0eef53c538c153aa8d404ff12edb775e9"
+    sha = "7539028d9abb0ff998e41532f9bda56b8e8a1a976cca34803b45be43882412ef"
   elsif OS.linux? && Hardware::CPU.arm?
     target = "aarch64-unknown-linux-gnu"
-    sha = "67d213343fbb7fd82509d69b5a472eaefdee125b43156aa9c0a12ce81a57d05a"
+    sha = "ce2d061e9a08ef35d4c944613f9d0e7f050c4bc14b3b0a17a395164a05254c03"
   elsif OS.linux?
     target = "x86_64-unknown-linux-gnu"
-    sha = "b2372cd611db86876b8d885ae14aa874e52dd453073b269530dca7962d67c07f"
+    sha = "cd860a4fac3d4e224c880e06c163dca2451f6644ecefea05cd04620e697b4525"
   else
     odie "Unsupported platform for Better"
   end
 
-  url "https://github.com/logesh45/better-source-control/releases/download/v0.6.0/better-0.6.0-#{target}.tar.gz"
+  url "https://github.com/logesh45/better-source-control/releases/download/v0.6.1/better-0.6.1-#{target}.tar.gz"
   sha256 sha
   license any_of: ["MIT", "Apache-2.0"]
 
